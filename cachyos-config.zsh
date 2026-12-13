@@ -25,6 +25,10 @@ COMPLETION_WAITING_DOTS="true"
 # Add wisely, as too many plugins slow down shell startup.
 [[ -z "${plugins[*]}" ]] && plugins=(git fzf extract)
 
+# Store completion dump in XDG cache directory instead of $HOME.
+[[ -z "$ZSH_COMPDUMP" ]] && ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${HOST/.*/}-${ZSH_VERSION}"
+[[ -d "${ZSH_COMPDUMP:h}" ]] || command mkdir -p "${ZSH_COMPDUMP:h}"
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
